@@ -1,0 +1,31 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Add Task{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-primary">Create New Task</h2>
+
+<form method="POST" class="row g-3 shadow p-4 rounded bg-white">
+    {% csrf_token %}
+    <div class="col-md-6">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Due Date</label>
+        <input type="datetime-local" name="due_date" class="form-control" required>
+    </div>
+    <div class="col-12">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3" required></textarea>
+    </div>
+    <div class="col-12 form-check">
+        <input type="checkbox" name="status" class="form-check-input" id="status">
+        <label class="form-check-label" for="status">Completed</label>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add Task</button>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}
